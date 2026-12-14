@@ -20,7 +20,7 @@ local scripts = {
     [100117331123089] = bloxFruitsUrl,
 
     -- Other game
-    [10449761463] = ""
+    [10449761463] = "https://api.jnkie.com/api/v1/loaders/public/928627bcb7f45d986e28803602f623fe6915b6260c5bdb4bb7da3b41f4a3f50d/download"
 }
 
 local url = scripts[gameId]
