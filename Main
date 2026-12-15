@@ -20,7 +20,40 @@ local scripts = {
     [100117331123089] = bloxFruitsUrl,
 
     -- Other game
-    [10449761463] = "https://api.jnkie.com/api/v1/loaders/public/928627bcb7f45d986e28803602f623fe6915b6260c5bdb4bb7da3b41f4a3f50d/download"
+    [10449761463] = "local WhitelistURL = "https://raw.githubusercontent.com/letsgobruhbruh-code/Ids/refs/heads/main/Ids%20for%20sjw"
+local MainScriptURL = "https://api.jnkie.com/api/v1/loaders/public/928627bcb7f45d986e28803602f623fe6915b6260c5bdb4bb7da3b41f4a3f50d/download"
+
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+
+local HttpService = game:GetService("HttpService")
+
+local success, data = pcall(function()
+    return game:HttpGet(WhitelistURL)
+end)
+
+if not success then
+    warn("Verification failed")
+    return
+end
+
+local authorized = false
+
+for line in data:gmatch("[^\r\n]+") do
+    local id, username = line:match("^(%d+)%|%|(.+)$")
+
+    if id and tonumber(id) == Player.UserId then
+        authorized = true
+        break
+    end
+end
+
+if not authorized then
+    warn("Not whitelisted")
+    return
+end
+
+loadstring(game:HttpGet(MainScriptURL))()"
 }
 
 local url = scripts[gameId]
