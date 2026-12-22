@@ -1,1 +1,44 @@
+local placeId = game.PlaceId
 
+local bloxFruitsUrl = "https://raw.githubusercontent.com/iwannaplaygame0-lab/Blox-fruit/refs/heads/main/blox%20fruit.txt"
+local mm2Url = "https://raw.githubusercontent.com/iwannaplaygame0-lab/MM2/refs/heads/main/nothing%20hub%20mm2.txt"
+local tsbUrl = "https://raw.githubusercontent.com/letsgobruhbruh-code/Chutiyapanti/refs/heads/main/the-strongest-battleground.txt"
+
+local scripts = {
+    -- Blox Fruits: Sea 1
+    [2753915549] = bloxFruitsUrl,
+    [85211729168715] = bloxFruitsUrl,
+
+    -- Blox Fruits: Sea 2
+    [4442272183] = bloxFruitsUrl,
+    [79091703265657] = bloxFruitsUrl,
+
+    -- Blox Fruits: Sea 3
+    [7449423635] = bloxFruitsUrl,
+    [100117331123089] = bloxFruitsUrl,
+
+    -- Murder Mystery 2
+    [142823291] = mm2Url,
+
+    -- The Strongest Battlegrounds
+    [10449761463] = tsbUrl,
+}
+
+local url = scripts[placeId]
+
+if not url then
+    warn("No script available for this game ID: " .. tostring(placeId))
+    return
+end
+
+local success, err = pcall(function()
+    local chunk, compileError = loadstring(game:HttpGet(url))
+    if not chunk then
+        error(compileError, 0)
+    end
+    chunk()
+end)
+
+if not success then
+    warn("Script failed to load: " .. tostring(err))
+end
